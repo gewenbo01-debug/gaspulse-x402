@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/gaspulse-x402",
+  "description": "Zero-key Base L2 & EVM EIP-1559 fee percentiles, USD tx estimator & 5-chain ERC-20 balance scanner.",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/gaspulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://gaspulse.psyverse.fun/mcp"
+    }
+  ]
+}

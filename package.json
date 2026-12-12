@@ -1,0 +1,26 @@
+{
+  "name": "gaspulse-x402",
+  "version": "1.0.0",
+  "description": "Zero-API-key Base L2 & EVM EIP-1559 fee percentile oracle, USD tx cost estimator, and 5-chain ERC-20 balance scanner via x402 Base USDC & MCP.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "gaspulse-x402": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "base-gas-oracle",
+    "l2-fee-market",
+    "erc20-balance",
+    "eip1559",
+    "evm-rpc",
+    "mcp",
+    "x402",
+    "usdc",
+    "ai-agent"
+  ],
+  "license": "MIT"
+}
