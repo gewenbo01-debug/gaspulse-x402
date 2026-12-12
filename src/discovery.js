@@ -35,10 +35,73 @@ function buildAccept(amountAtomic, description, resourceUrl) {
 }
 
 export function buildX402Catalog(baseUrl = CANONICAL_URL) {
+  const endpoints = [
+    {
+      method: "GET",
+      url: `${baseUrl}/api/gas/base`,
+      pricing: "$0.001 USDC (Base)",
+      description: "Live Base L2 & EVM EIP-1559 fee percentiles (p25/p50/p75/p90), L1+L2 action USD costs & spike status",
+      accepts: buildAccept(
+        PRICING.baseGasAtomic,
+        "Live Base L2 fee percentiles & USD action cost oracle ($0.001 Base USDC)",
+        `${baseUrl}/api/gas/base`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/gas/estimate`,
+      pricing: "$0.002 USDC (Base)",
+      description: "5-chain EVM transaction USD cost estimator, cheapest chain router & gas spike budget guard",
+      accepts: buildAccept(
+        PRICING.estimateAtomic,
+        "5-chain EVM tx USD cost estimator & spike budget guard ($0.002 Base USDC)",
+        `${baseUrl}/api/gas/estimate`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/erc20/balances`,
+      pricing: "$0.002 USDC (Base)",
+      description: "Zero-key 5-chain EVM native, USDC, USDT, WETH & custom ERC-20 balance scanner + x402 capacity check",
+      accepts: buildAccept(
+        PRICING.balancesAtomic,
+        "5-chain ERC-20 & native balance scanner + x402 capacity ($0.002 Base USDC)",
+        `${baseUrl}/api/erc20/balances`
+      ),
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/gas`,
+      pricing: "FREE",
+      description: "Deterministic Base L2 fee market & priority percentile sample",
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/estimate`,
+      pricing: "FREE",
+      description: "Deterministic 5-chain tx USD cost comparison sample",
+    },
+    {
+      method: "GET",
+      url: `${baseUrl}/api/sample/balances`,
+      pricing: "FREE",
+      description: "Deterministic 5-chain ETH/USDC/USDT balance sample",
+    },
+  ];
+
   return {
     version: "x402/2",
     x402Version: 2,
     service: `${SERVICE_NAME} — Base L2 Fee Market, EVM Gas Percentile Oracle & 5-Chain ERC-20 Balance Scanner`,
+    payTo: PAY_TO_ADDRESS,
+    network: "eip155:8453",
+    sampleUrl: `${baseUrl}/api/sample/gas`,
+    resources: [
+      `${baseUrl}/api/gas/base`,
+      `${baseUrl}/api/gas/estimate`,
+      `${baseUrl}/api/erc20/balances`,
+    ],
+    accepts: endpoints[0].accepts,
     provider: {
       name: SERVICE_NAME,
       description:
@@ -62,59 +125,7 @@ export function buildX402Catalog(baseUrl = CANONICAL_URL) {
         "get_erc20_balances_paid",
       ],
     },
-    resources: [
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/gas`,
-        pricing: "FREE",
-        description: "Deterministic Base L2 fee market & priority percentile sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/estimate`,
-        pricing: "FREE",
-        description: "Deterministic 5-chain tx USD cost comparison sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/sample/balances`,
-        pricing: "FREE",
-        description: "Deterministic 5-chain ETH/USDC/USDT balance sample",
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/gas/base`,
-        pricing: "$0.001 USDC (Base)",
-        description: "Live Base L2 & EVM EIP-1559 fee percentiles (p25/p50/p75/p90), L1+L2 action USD costs & spike status",
-        accepts: buildAccept(
-          PRICING.baseGasAtomic,
-          "Live Base L2 fee percentiles & USD action cost oracle ($0.001 Base USDC)",
-          `${baseUrl}/api/gas/base`
-        ),
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/gas/estimate`,
-        pricing: "$0.002 USDC (Base)",
-        description: "5-chain EVM transaction USD cost estimator, cheapest chain router & gas spike budget guard",
-        accepts: buildAccept(
-          PRICING.estimateAtomic,
-          "5-chain EVM tx USD cost estimator & spike budget guard ($0.002 Base USDC)",
-          `${baseUrl}/api/gas/estimate`
-        ),
-      },
-      {
-        method: "GET",
-        url: `${baseUrl}/api/erc20/balances`,
-        pricing: "$0.002 USDC (Base)",
-        description: "Zero-key 5-chain EVM native, USDC, USDT, WETH & custom ERC-20 balance scanner + x402 capacity check",
-        accepts: buildAccept(
-          PRICING.balancesAtomic,
-          "5-chain ERC-20 & native balance scanner + x402 capacity ($0.002 Base USDC)",
-          `${baseUrl}/api/erc20/balances`
-        ),
-      },
-    ],
+    endpoints,
   };
 }
 
