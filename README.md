@@ -1,5 +1,7 @@
 # GasPulse x402
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-gaspulse-x402-58038df8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-gaspulse-x402-58038df8)
+
 Zero-API-key **Base L2 & EVM EIP-1559 Gas Percentile Oracle**, **5-Chain Transaction USD Cost Estimator**, and **5-Chain ERC-20 Balance Scanner** over Base Mainnet USDC (`x402`) and Streamable HTTP / stdio MCP.
 
 ## Links
